@@ -1,0 +1,17 @@
+version: 1
+common:
+  appLogDestination: console
+  enableAppHealthCheck: false
+apps:
+  - appID: actor-repro
+    appPort: 0
+    appDirPath: .
+    command:
+      - dotnet
+      - run
+    appProtocol: http
+    logLevel: info
+    env:
+      ASPNETCORE_URLS: "http://+:5002"
+    enableAppHealthCheck: false
+    appLogDestination: console
